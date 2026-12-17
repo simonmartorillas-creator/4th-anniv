@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172c29">
+<title>Our Little World — 4 Months old</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--ink:#f7f3df;--muted:#c7d4bd;--deep:#142923;--panel:#203c32;--green:#86b86b;--pink:#f1a9b9;--gold:#f5d47c;--stone:#999;--stone-light:#c6c6c6;--stone-dark:#555}
+*{box-sizing:border-box;image-rendering:pixelated}
+html{scroll-behavior:smooth}
+body{margin:0;background:#142923;color:var(--ink);font-family:'Press Start 2P',monospace;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background-image:repeating-linear-gradient(0deg,#0000001a 0 2px,transparent 2px 26px),repeating-linear-gradient(90deg,#0000001a 0 2px,transparent 2px 26px)}
+p,.intro-card p,.hero p,.card p,.section-head p,.musicbar small{font-family:'Press Start 2P',monospace;font-size:10px;line-height:2.1}
+button,input{font:inherit}
+button{cursor:pointer}
+.pixel{font-family:'Press Start 2P',monospace;line-height:1.8}
+h1,h2,h3,.navlinks a,.tag,.kicker{font-family:'Press Start 2P',monospace;text-shadow:2px 2px 0 #10221b}
+.navlinks a,.tag{text-shadow:1px 1px 0 #10221b}
+#intro{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 18px;position:relative;overflow:hidden;background:linear-gradient(#344e59 0% 30%,#8d8b83 30% 55%,#e8a7a8 55% 72%,#456b4e 72% 100%)}
+#intro:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#253f30 65%);image-rendering:pixelated}
+.sun{position:absolute;width:90px;height:90px;background:#ffe5a1;box-shadow:0 0 0 10px #ffe5a1cc,0 0 0 20px #ffe5a166;top:16%;right:16%}
+.cloud{position:absolute;width:100px;height:26px;background:#f5d8d0;top:22%;left:12%;box-shadow:24px -18px #f5d8d0,48px 0 #f5d8d0}
+.cloud.c2{top:37%;left:auto;right:8%;transform:scale(.7);opacity:.8}
+.intro-card{position:relative;z-index:2;max-width:700px;padding:32px 22px;background:#172c29df;border:4px solid #b6c68c;box-shadow:10px 10px 0 #0c1a16;border-radius:3px}
+.kicker{color:#f5d47c;font-size:10px;letter-spacing:2px}
+h1{font-size:clamp(17px,5vw,30px);margin:18px 0 12px;line-height:1.5}
+.intro-card p{color:#dbe7d4;font-size:16px;line-height:1.7}
+.btn{font-family:'Press Start 2P',monospace;font-size:11px;border:none;background:#6a9c57;color:#fff;padding:14px 18px;letter-spacing:.5px;text-transform:uppercase;text-shadow:2px 2px 0 #1c3318;
+  box-shadow:
+    inset 3px 3px 0 #8fc277, inset -3px -3px 0 #3e6a33,
+    6px 6px 0 #0c1a16;
+  transition:.1s;position:relative}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translate(4px,4px);box-shadow:inset 3px 3px 0 #8fc277, inset -3px -3px 0 #3e6a33, 2px 2px 0 #0c1a16}
+.btn.pink{background:#c06a81;box-shadow:inset 3px 3px 0 #e493a8, inset -3px -3px 0 #8a4458, 6px 6px 0 #0c1a16}
+.btn.pink:active{box-shadow:inset 3px 3px 0 #e493a8, inset -3px -3px 0 #8a4458, 2px 2px 0 #0c1a16}
+#world{display:none}
+nav{position:sticky;top:0;z-index:20;background:#12251ff2;border-bottom:3px solid #526f4e;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;backdrop-filter:blur(8px)}
+.brand{font-size:9px;color:#f4d58a}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{color:#e5edda;text-decoration:none;font-size:9px;padding:9px 10px;background:#2c4a30;box-shadow:inset 2px 2px 0 #44683f,inset -2px -2px 0 #1a2e1c;transition:.1s}
+.navlinks a:hover{background:#3a5e3d;filter:brightness(1.15)}
+.hero{min-height:82vh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;padding:50px 18px;background:linear-gradient(#273c51 0% 25%,#5d6371 25% 50%,#d99a9a 50% 70%,#405d43 70% 85%,#294431 85% 100%)}
+.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:26%;background:repeating-linear-gradient(90deg,#38583c 0 55px,#426a43 55px 110px);clip-path:polygon(0 35%,12% 35%,12% 10%,24% 10%,24% 45%,38% 45%,38% 0,55% 0,55% 38%,70% 38%,70% 15%,83% 15%,83% 45%,100% 45%,100% 100%,0 100%)}
+.hero .sun{top:12%;right:17%;width:90px;height:90px}
+.hero-content{position:relative;z-index:3;max-width:720px;text-shadow:2px 3px #182820}
+.hero h2{font-size:clamp(16px,4.5vw,28px);margin:12px 0;line-height:1.5}
+.hero p{max-width:540px;margin:0 auto 22px;color:#fff3e6;font-size:17px;line-height:1.7}
+.pixel-heart{color:#f5a9ba;font-size:25px;text-shadow:3px 3px #8b4d62;letter-spacing:7px}
+section{padding:66px 18px;max-width:1050px;margin:auto}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head .pixel{font-size:11px;color:#f3d48b}
+.section-head h2{font-size:clamp(14px,3.2vw,20px);margin:14px 0;line-height:1.6}
+.section-head p{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#203b31;border:3px solid #66815b;box-shadow:inset 0 0 0 3px #142923,6px 6px 0 #0d1d18;padding:20px;position:relative}
+.card h3{font-size:13px;margin:12px 0;line-height:1.6}
+.card p{color:#d1ddc9;line-height:1.65;margin-bottom:0}
+.achievement{display:flex;gap:14px;align-items:center}
+.achievement .icon{font-size:32px;filter:drop-shadow(3px 3px #17251c)}
+.tag{font-size:9px;color:#f5d47c;font-weight:900;letter-spacing:1px}
+.scene{height:180px;position:relative;overflow:hidden;background:linear-gradient(#657b88 0% 40%,#e7a5a1 40% 72%,#426a49 72% 100%);border:3px solid #9ab47d;margin-bottom:16px}
+.scene:before{content:"";position:absolute;bottom:0;left:0;right:0;height:50px;background:repeating-linear-gradient(90deg,#416a45 0 28px,#507d4d 28px 56px)}
+.cottage{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:105px;height:76px;background:#9b6849;box-shadow:0 0 0 8px #714b38}
+.cottage:before{content:"";position:absolute;top:-28px;left:-12px;width:130px;height:28px;background:#603e39;clip-path:polygon(0 28px,0 21px,16px 21px,16px 14px,32px 14px,32px 7px,48px 7px,48px 0,82px 0,82px 7px,98px 7px,98px 14px,114px 14px,114px 21px,130px 21px,130px 28px)}
+.cottage:after{content:"";position:absolute;bottom:0;left:39px;width:26px;height:43px;background:#49342c;border:4px solid #d5ad70}
+.window{position:absolute;z-index:2;top:22px;left:12px;width:18px;height:18px;background:#ffe19a;box-shadow:57px 0 #ffe19a}
+.lantern{position:absolute;top:42px;left:calc(50% - 82px);width:13px;height:19px;background:#ffdc83;box-shadow:0 0 0 6px #ffce70aa,0 0 0 12px #ffce7055;z-index:3}
+.chest-wrap{display:grid;place-items:center;padding:24px}
+.chest{width:130px;height:92px;border:6px solid #754522;background:linear-gradient(#c78a45 0 45%,#9b5e2c 45%);box-shadow:inset 0 8px #e0aa60,inset 0 0 0 3px #52301a,8px 8px 0 #111e18;position:relative;transition:.3s}
+.chest:before{content:"";position:absolute;left:-6px;right:-6px;top:39px;height:10px;background:#71411f;border:3px solid #e2b36d}
+.chest:after{content:"";position:absolute;width:17px;height:23px;left:50%;top:37px;transform:translateX(-50%);background:#f4d47c;border:3px solid #81532c;z-index:2}
+.chest.open{transform:rotate(-4deg) translateY(-5px);filter:brightness(1.2)}
+.hidden-message{display:none;margin-top:18px;padding:18px;background:#172c25;border:2px dashed #d9c58b;line-height:1.8;color:#f7edcf}
+.hidden-message.show{display:block;animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.book{background:#e8d8ae;color:#493b2d;padding:22px;border:7px solid #755337;box-shadow:8px 8px 0 #0d1d18;max-width:680px;margin:auto;position:relative}
+.book:before{content:"";position:absolute;left:18px;top:0;bottom:0;border-left:2px solid #bda77c}
+.book-inner{padding-left:18px}
+.book h3{font-family:'Press Start 2P',monospace;text-align:center;font-size:15px;line-height:1.8}
+.book p{font-family:'Press Start 2P',monospace;font-size:10px;line-height:2.2}
+.book .sign{text-align:right;font-style:italic}
+footer{text-align:center;padding:35px 18px;color:#b9c9b4;border-top:2px solid #3e5c43;font-size:12px;line-height:1.8}
+footer .pixel{font-size:9px;color:#f3d48b}
+.frame-wall{background:repeating-linear-gradient(90deg,#7a5a3a 0 34px,#8a6744 34px 68px);border:3px solid #543f29;padding:36px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px;justify-items:center}
+.item-frame{width:160px;height:160px;max-width:100%;aspect-ratio:1;background:#8a6744;border:7px solid #543f29;padding:8px;box-shadow:inset 0 0 0 4px #6b4e30,6px 6px 0 #2c1f12;display:grid;place-items:center;position:relative}
+.item-frame .slot{width:100%;height:100%;min-width:0;min-height:0;background:#5c422a;box-shadow:inset 3px 3px 0 #3c2a1a;display:block;overflow:hidden}
+.item-frame .slot img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.item-frame .placeholder{font-size:40px;opacity:.5;filter:drop-shadow(2px 2px 0 #1c130b)}
+.item-frame .label{position:absolute;bottom:-20px;font-size:7px;color:#d8c4a0;letter-spacing:1px}
+.hug-overlay{display:none;position:fixed;inset:0;z-index:60;background:#0a160fcc;place-items:center;padding:18px}
+.hug-overlay.show{display:grid}
+.hug-card{background:#172c29;border:4px solid #b6c68c;box-shadow:10px 10px 0 #0c1a16;padding:30px 24px;max-width:300px;text-align:center;position:relative}
+.hug-close{position:absolute;top:-16px;right:-16px;width:30px;height:30px;background:#c06a81;border:3px solid #f4c4cb;color:#fff;font-family:'Press Start 2P',monospace;font-size:11px;box-shadow:3px 3px 0 #0c1a16}
+.item-frame.small{width:90px;height:90px;margin:0 auto 16px}
+.item-frame.small .label{display:none}
+.hug-card p{color:#dbe7d4}
+.float{position:fixed;bottom:16px;right:16px;z-index:30;border-radius:0}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.petal{position:absolute;top:-5%;background:#f7c9d6;opacity:.85;animation:fall linear infinite}
+.petal:nth-child(3n){background:#f29cb5}
+.petal:nth-child(5n){background:#fff0f4}
+@keyframes fall{0%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(16px,25vh) rotate(90deg)}50%{transform:translate(-14px,50vh) rotate(180deg)}75%{transform:translate(18px,75vh) rotate(270deg)}100%{transform:translate(-10px,112vh) rotate(360deg)}}
+#critters{position:fixed;inset:0;pointer-events:none;z-index:16;overflow:hidden}
+.roam-bee{position:absolute;width:16px;height:11px;background:#f6c445;animation:roamBee var(--dur) linear infinite;animation-delay:var(--del)}
+.roam-bee:before{content:"";position:absolute;top:0;left:3px;width:3px;height:11px;background:#1a1a1a}
+.roam-bee:after{content:"";position:absolute;top:0;left:9px;width:3px;height:11px;background:#1a1a1a}
+.roam-bee .wing{position:absolute;top:-4px;width:7px;height:5px;background:#ffffffcc;animation:flutter .22s ease-in-out infinite alternate}
+.roam-bee .wing.w1{left:1px}
+.roam-bee .wing.w2{left:8px}
+@keyframes roamBee{0%{transform:translate(0,0)}20%{transform:translate(65vw,22vh)}40%{transform:translate(15vw,55vh)}60%{transform:translate(78vw,68vh)}80%{transform:translate(35vw,12vh)}100%{transform:translate(0,0)}}
+.roam-chick{position:absolute;width:13px;height:11px;background:#ffe066;animation:roamChick var(--dur) ease-in-out infinite;animation-delay:var(--del)}
+.roam-chick:before{content:"";position:absolute;top:3px;left:-4px;width:4px;height:3px;background:#f2994a}
+.roam-chick:after{content:"";position:absolute;bottom:-3px;left:3px;width:2px;height:3px;background:#f2994a;box-shadow:5px 0 #f2994a}
+@keyframes roamChick{0%,100%{transform:translateX(0)}50%{transform:translateX(60vw)}}
+.meadow{position:relative;height:66px;background:#2c4a30;overflow:hidden;border:3px solid #9ab47d;margin-bottom:16px}
+.meadow:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#355a38 0 20px,#3f6842 20px 40px)}
+.flower{position:absolute;bottom:12px;width:4px;height:16px;background:#3e6a33}
+.flower:before{content:"";position:absolute;top:-9px;left:-4px;width:5px;height:5px;background:var(--pc);box-shadow:9px 0 var(--pc),4px -5px var(--pc),4px 5px var(--pc)}
+.flower:after{content:"";position:absolute;top:-6.5px;left:-1.5px;width:3px;height:3px;background:#ffe9a8}
+.flower.f1{left:4%;--pc:#f3a7c4}
+.flower.f2{left:30%;--pc:#fff}
+.flower.f3{left:50%;--pc:#f3a7c4}
+.flower.f4{left:79%;--pc:#ffd56b}
+.flower.f5{left:92%;--pc:#fff}
+.turtle{position:absolute;bottom:12px;left:15%;width:24px;height:13px;background:repeating-linear-gradient(90deg,#5a8f4e 0 6px,#4c7a41 6px 12px)}
+.turtle:before{content:"";position:absolute;top:3px;left:-5px;width:6px;height:6px;background:#6b9c5c}
+.turtle:after{content:"";position:absolute;bottom:-2px;left:3px;width:3px;height:3px;background:#4c7a41;box-shadow:14px 0 #4c7a41}
+@media(max-width:600px){nav{align-items:flex-start;flex-direction:column}.navlinks{justify-content:flex-start}.hero{min-height:75vh}.intro-card{padding:25px 16px}.pixel{font-size:9px}}
+
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="sun"></div><div class="cloud"></div><div class="cloud c2"></div>
+  <div class="intro-card">
+    <div class="kicker pixel">A WORLD MADE FOR TWO</div>
+    <h1 class="pixel">OUR LITTLE<br>WORLD</h1>
+    <p>Four months of choosing each other.<br>Ready to join our world, BABY?</p>
+    <button class="btn pixel" onclick="enterWorld()">▶ START GAME</button>
+    <p style="font-size:11px;color:#c9d7c3;margin-top:22px">PLAYER 1: BABY(SAI) &nbsp; &nbsp; PLAYER 2: MOMMY</p>
+  </div>
+</div>
+<div id="world">
+<nav>
+  <div class="brand pixel">♡ OUR WORLD / DAY 120- 4th monthsaryyy babyyy ♡</div>
+  <div class="navlinks">
+    <a href="#home">Spawn</a><a href="#journey">Achievements</a><a href="#chest">Chest</a><a href="#letter">Book</a><a href="#frames">Frames</a>
+  </div>
+</nav>
+<header class="hero" id="home">
+  <div class="sun"></div>
+  <div class="hero-content">
+    <div class="pixel" style="font-size:10px;color:#ffe4a5">✦ WORLD CREATED: 18 AUG 2026 ✦</div>
+    <div class="pixel-heart">♥ ♥ ♥ ♥</div>
+    <h2 class="pixel">HAPPY FOURTH<br>MONTHSARY, DANG!</h2>
+    <p>Somewhere in two different places, two different regions and somehow we were still able to build a little world that we could call ours.</p>
+    <a class="btn pink" href="#journey" style="display:inline-block;text-decoration:none">EXPLORE OUR WORLD ↓</a>
+  </div>
+</header>
+<section id="journey">
+  <div class="section-head"><div class="pixel">PLAYER ADVANCEMENTS</div><h2>Four little milestones</h2><p>Four months. Four achievements unlocked. And still more adventures ahead.</p></div>
+  <div class="grid">
+    <div class="card achievement"><div class="icon">🌱</div><div><div class="tag">ACHIEVEMENT 01</div><h3>New World</h3><p> The beginning of an end in both lives.</p></div></div>
+    <div class="card achievement"><div class="icon">🧭</div><div><div class="tag">ACHIEVEMENT 02</div><h3>Long-Distance Love</h3><p>Different places, but we kept finding our way to each other. How did we get this far?</p></div></div>
+    <div class="card achievement"><div class="icon">🏡</div><div><div class="tag">ACHIEVEMENT 03</div><h3>Home Is A Person</h3><p>Through you, I've learned that home doesn't just mean structures and stuff, homes is where your heart belongs, and mine longs for yours.</p></div></div>
+    <div class="card achievement"><div class="icon">💗</div><div><div class="tag">ACHIEVEMENT 04</div><h3>Still Choosing You</h3><p>Four months in, and you're still my favorite part of the day. Still holding on and never planning to move on!</p></div></div>
+  </div>
+</section>
+<section>
+  <div class="section-head"><div class="pixel">OUR SHARED SEED</div><h2>A little place to call ours</h2><p>If our love were a Minecraft world, this would be our cozy base.(don't blame me if it's wr3cked, that's the best I could do T_T)</p></div>
+  <div class="scene"><div class="lantern"></div><div class="cottage"><div class="window"></div></div></div>
+  <div class="meadow">
+    <div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div><div class="flower f5"></div>
+    <div class="turtle"></div>
+  </div>
+  <div class="card" style="text-align:center"><div class="pixel" style="font-size:9px;color:#f5d47c">COORDINATES: ♥ ♥ ♥</div><h3>Different places, same little world.</h3><p>Even when the distance makes visits a future adventure, I'm glad we get to build something together, one day at a time.</p></div>
+</section>
+<section id="chest">
+  <div class="section-head"><div class="pixel">RARE LOOT FOUND</div><h2>The memory chest</h2><p>There's something soooppppeeeeerrr special inside!! Tap the chest to open it.</p></div>
+  <div class="card chest-wrap">
+    <button class="chest" id="chestButton" aria-label="Open memory chest" onclick="openChest()"></button>
+    <div class="pixel" style="font-size:9px;color:#f5d47c;margin-top:16px">[ TAP TO OPEN ]</div>
+    <div class="hidden-message" id="chestMessage">
+      <strong>✦My most treassured stuff through out our journey. ✦</strong><br><br>
+      If I could keep one thing in an ender chest forever, it would be our every laugh, those nights where we constantly teased each other, every late-night conversation where we stayed up late not even realizing the fact that it's already 2am in the morning , every silly moments where we've asked each others dumb questions and laughed it all off as if the world around us stops spinning and suddenly doesn't matter to us anymore, every arguments that's supposed to break our relationship down but it made our relationship tough and firm instead, and every memory we've made together, still choosing one another despite it all. Those are my rarest loot, and like what I've been reapeatedly saying, I would never ever trade those for anything. It'll be all staying on me.
+      <br><br><em>And it's not even the best part, you wanna know what the best part is???? well the best part is, is that Our story is still being written, there's many more to come, many sweet stuff, many complains, many arguments, many problems we would be still facing through, together. I'm not even mad about those, I'm glad, I'm grateful to be with you, as every tick of seconds pass by, as long as I'm with you it'll be a dream come true.</em>
+    </div>
+  </div>
+</section>
+<section id="letter">
+  <div class="section-head"><div class="pixel">SIGNED & SEALED</div><h2>A wonderful letter to the most gorgeous woman I've ever met in my entire life.</h2><p>Some things deserves more than just a simple chat bubble.</p></div>
+  <article class="book">
+    <div class="book-inner">
+      <h3>To my favorite player, partner, girlfriend, bestfriend,twin, and mommy</h3>
+      <p>HAPPYYYY FOURTHHH MONTHSARYYYY, DANGLINGGGGG!!!! 🤍</p>
+      <p>Four months might sound like a small number, but to me, it holds so many little moments that I wouldn't trade for anything else in this entire world. From the random conversations to the laughter and the ordinary days that became special just because you were part of them, I'm grateful for all of it. For all of everything you've done for us.</p>
+      <p>I know we're in different places, and there are moments when I wish the distance wasn't part of our story. But until the day we get to explore the same place side by side, I'll keep choosing to make this little world with you.</p>
+      <p>Thank you for being part of my days, for being you, and for making this adventure worth it. I don't need a perfect world. I just want one where we keep learning, growing, laughing, and choosing each one another.</p>
+      <p>Here's to our fourth month, to all the little things we've built, and to every chapter still waiting for us.</p>
+      <p>I would also wanna say sorry, for leaving you with your thoughts that I may be losing inter3st in you or whatsoever. Baby, believe me, I would never ever leave you alone. Keep me well, as I would do the sameee. Sorry for being cold earlier, it's because I texted you couples of 'iloveyou' texts ingame and somehow you didn't notice it. It was actually fine, but given to my chor3s today, I was left exhausted and not in the mood for everything. 9:21, I've tried apologizing but im met with somewhat i can't undertsand the motives behind your t3xt wether its sarcastic or not. im hurt Im sorry againn. Its just yesterday when i texted you those ily messages, imissed u so much and it just kinda hurt when you didn't reply, but again its fine, im just sulking,doing my own thing. </p>
+      <p class="sign">WILL FOREVERRR BEE YOURR<br>— BABYYYYYY 🤍</p>
+    </div>
+  </article>
+</section>
+<section id="frames">
+  <div class="section-head">
+    <div class="pixel">ON DISPLAY</div>
+    <h2>Little mementos, framed</h2>
+    <p>Little pieces of our story, kept on display forever. ♡</p>
+  </div>
+  <div class="frame-wall">
+    <div class="item-frame"><div class="slot"><img src="one.jpg" alt="Memory photo 1"></div><div class="label">I</div></div>
+    <div class="item-frame"><div class="slot"><img src="Two.jpg" alt="Memory photo 2"></div><div class="label">Love</div></div>
+    <div class="item-frame"><div class="slot"><img src="three.jpg" alt="Memory photo 3"></div><div class="label">My</div></div>
+    <div class="item-frame"><div class="slot"><img src="four.jpg" alt="Memory photo 4"></div><div class="label">Mommy</div></div>
+    <div class="item-frame"><div class="slot"><img src="five.jpg" alt="Memory photo 5"></div><div class="label">So</div></div>
+    <div class="item-frame"><div class="slot"><img src="six.jpg" alt="Memory photo 6"></div><div class="label">So</div></div>
+    <div class="item-frame"><div class="slot"><img src="seven.jpg" alt="Memory photo 7"></div><div class="label">Muchhh</div></div>
+  </div>
+</section>
+<footer>
+  <div class="pixel">YOU + ME = US TOGETHER😳🥰😂</div>
+  <p>Built with love, block by block. Happy fourth monthsary, Hera, I love you so so much. ♡</p>
+  <p>Wrote all of this with my tears.</p>
+  <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ BACK TO SPAWN</button>
+</footer>
+<div class="hug-overlay" id="hugOverlay">
+  <div class="hug-card">
+    <button class="hug-close" onclick="closeHug()">✕</button>
+    <div class="item-frame small"><div class="slot"><img src="eight.jpg"/></div></div>
+    <div class="pixel" style="font-size:10px;color:#f5d47c;margin-bottom:10px">A PIXEL-SIZED HUG</div>
+    <p>Sending you a but squezee  across the distance because we're papwet to each others♡</p>
+  </div>
+</div>
+<button class="btn pink float" onclick="sendHug()">♡ VIRTUAL HUG</button>
+</div>
+<script>
+function spawnPetals(){
+ const wrap=document.createElement('div');
+ wrap.id='petals';
+ document.body.appendChild(wrap);
+ for(let i=0;i<24;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.style.left=(Math.random()*100)+'vw';
+  const dur=(9+Math.random()*10).toFixed(1);
+  p.style.animationDuration=dur+'s';
+  p.style.animationDelay=(-Math.random()*dur).toFixed(1)+'s';
+  const size=(5+Math.random()*5).toFixed(0)+'px';
+  p.style.width=size;p.style.height=size;
+  wrap.appendChild(p);
+ }
+}
+spawnPetals();
+function spawnCritters(){
+ const wrap=document.createElement('div');
+ wrap.id='critters';
+ document.body.appendChild(wrap);
+ for(let i=0;i<4;i++){
+  const b=document.createElement('div');
+  b.className='roam-bee';
+  b.style.top=(Math.random()*65+8)+'vh';
+  b.style.left=(Math.random()*65+5)+'vw';
+  b.style.setProperty('--dur',(13+Math.random()*7)+'s');
+  b.style.setProperty('--del',(-Math.random()*18)+'s');
+  b.innerHTML='<span class="wing w1"></span><span class="wing w2"></span>';
+  wrap.appendChild(b);
+ }
+ for(let i=0;i<2;i++){
+  const c=document.createElement('div');
+  c.className='roam-chick';
+  c.style.top=(Math.random()*55+30)+'vh';
+  c.style.left=(Math.random()*10+2)+'vw';
+  c.style.setProperty('--dur',(9+Math.random()*5)+'s');
+  c.style.setProperty('--del',(-Math.random()*10)+'s');
+  wrap.appendChild(c);
+ }
+}
+spawnCritters();
+
+let musicStarted = false;
+
+const song = new Audio("song.mp3");
+song.loop = true;
+song.volume = 0.5;
+
+function playTune(){
+  if(musicStarted) return;
+
+  musicStarted = true;
+  song.play().catch(error => {
+    console.log("Music playback failed:", error);
+    musicStarted = false;
+  });
+}
+function enterWorld(){
+ document.getElementById('intro').style.display='none';
+ document.getElementById('world').style.display='block';
+ window.scrollTo(0,0);
+ playTune();
+}
+function openChest(){
+ const chest=document.getElementById('chestButton');
+ const message=document.getElementById('chestMessage');
+ chest.classList.toggle('open');
+ message.classList.toggle('show');
+}
+function sendHug(){
+ document.getElementById('hugOverlay').classList.add('show');
+}
+function closeHug(){
+ document.getElementById('hugOverlay').classList.remove('show');
+}
+
+</script>
+</body>
+</html>
